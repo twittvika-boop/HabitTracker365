@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HabitTracker365</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="./icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div id="app">
+        
+        <!-- Notification Container -->
+        <div id="notification-toast" class="notification-toast hidden"></div>
+
+        <!-- Header -->
+        <header>
+            <h1 id="header-title">HabitTracker365</h1>
+            <button id="back-btn" class="hidden">← Volver</button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- View: Pre-Start -->
+            <section id="view-prestart" class="view hidden">
+                <div class="hud-container" style="text-align:center;">
+                    <h2 id="prestart-title">HabitTracker365</h2>
+                    <p id="prestart-message" style="font-size:18px; font-weight:700;">Empieza el 01/01/2026</p>
+                    <p id="prestart-subline" style="color:var(--subtext-color);">Hoy es --/--/----</p>
+                    <div style="margin-top:10px;">
+                        <span id="prestart-countdown" class="timer-pill">Faltan -- días / --:--:--</span>
+                    </div>
+                    <button id="prestart-enter-btn" class="btn btn-primary" style="margin-top:16px; width:100%;" disabled>Entrar</button>
+                </div>
+            </section>
+            <!-- View: Objectives List -->
+            <section id="view-objectives" class="view active">
+                
+                <!-- HUD Section -->
+                <div class="hud-container">
+                    <div class="profile-section">
+                        <div class="profile-pic">
+                            <img id="profile-img" src="" alt="Foto de perfil" loading="lazy" class="hidden">
+                            <span id="profile-initial">V</span> 
+                        </div>
+                        <div class="profile-name">Victoria</div>
+                        <button id="btn-change-photo" class="btn btn-primary" style="margin-left:auto;">Cambiar foto</button>
+                        <input id="input-photo" type="file" accept="image/*" class="hidden">
+                    </div>
+                    
+                    <div class="stats-container">
+                        <!-- Health -->
+                        <div class="stat-row">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-info">
+                                <div class="stat-header">
+                                    <span>Salud</span>
+                                    <span id="hud-health-val">365/365</span>
+                                </div>
+                                <div class="stat-bar-bg">
+                                    <div id="hud-health-bar" class="stat-bar-fill fill-health" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="stat-row">
+                            <div class="stat-icon">✨</div>
+                            <div class="stat-info">
+                                <div class="stat-header">
+                                    <span>Experiencia</span>
+                                    <span id="hud-exp-val">0/7665 (0%)</span>
+                                </div>
+                                <div class="stat-bar-bg">
+                                    <div id="hud-exp-bar" class="stat-bar-fill fill-exp" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="stat-row">
+                            <div class="stat-icon">💎</div>
+                            <div class="stat-info">
+                                <div class="stat-header">
+                                    <span>Tiempo</span>
+                                    <span id="hud-time-val">0/365</span>
+                                </div>
+                                <div class="stat-bar-bg">
+                                    <div id="hud-time-bar" class="stat-bar-fill fill-time" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hud-sound">
+                        <span>Sonido</span>
+                        <button id="sound-toggle" class="toggle-switch pressable">ON</button>
+                    </div>
+                    <div class="hud-balance">
+                        <span>Saldo:</span>
+                        <span id="hud-balance-pill" class="balance-pill">0 €</span>
+                    </div>
+                </div>
+
+                <div class="date-display">
+                    <span id="home-date"></span>
+                    <span id="home-timer" class="timer-pill">--:--:--</span>
+                </div>
+                <ul id="habit-list" class="list-group">
+                    <!-- Habits generated by JS -->
+                </ul>
+            </section>
+
+            <!-- View: Action Screen -->
+            <section id="view-action" class="view hidden">
+                <div class="action-container">
+                    <div class="date-large">
+                        <span id="action-date"></span>
+                    </div>
+                    <h2 id="action-habit-name">Nombre Hábito</h2>
+                    
+                    <div class="action-buttons">
+                        <button id="btn-complete" class="btn btn-success">COMPLETAR</button>
+                        <button id="btn-fail" class="btn btn-danger">NO COMPLETAR</button>
+                    </div>
+                    <div id="action-status-msg" class="status-msg"></div>
+                </div>
+            </section>
+
+            <!-- View: Reason Screen -->
+            <section id="view-reason" class="view hidden">
+                <h2>¿Por qué no?</h2>
+                <p>Selecciona un motivo:</p>
+                <ul id="reason-list" class="list-group">
+                    <!-- Reasons generated by JS -->
+                </ul>
+                <button id="btn-submit-reason" class="btn btn-primary hidden" style="margin-top: 20px; width: 100%;">ENVIAR</button>
+            </section>
+
+            <!-- View: Progress List -->
+            <section id="view-progress" class="view hidden">
+                <h2>Tu Progreso</h2>
+                <button id="btn-export-csv" class="btn btn-primary" style="margin: 10px 0 12px 0; width: 100%;">Exportar CSV</button>
+                <ul id="progress-list" class="list-group">
+                    <!-- Progress generated by JS -->
+                </ul>
+            </section>
+
+            <!-- View: Shop -->
+            <section id="view-shop" class="view hidden">
+                <h2>Tienda</h2>
+                <div class="shop-balance-row">
+                    <span>Saldo actual:</span>
+                    <span id="shop-balance-pill" class="balance-pill">0 €</span>
+                </div>
+                <ul id="shop-list" class="list-group" style="margin-top: 12px;">
+                    <!-- Items generated by JS -->
+                </ul>
+                <div id="shop-history" class="shop-history">
+                    <h3 style="margin-top:16px; margin-bottom:8px; font-size:16px;">Últimas compras</h3>
+                    <ul id="shop-history-list" class="list-group">
+                        <!-- History generated by JS -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-btn pressable active" data-target="view-objectives">
+                <span>🎯</span>
+                <span>OBJETIVOS</span>
+            </button>
+            <button class="nav-btn pressable" data-target="view-progress">
+                <span>📊</span>
+                <span>PROGRESO</span>
+            </button>
+            <button class="nav-btn pressable" data-target="view-shop">
+                <span>🛒</span>
+                <span>TIENDA</span>
+            </button>
+        </nav>
+
+    </div>
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
